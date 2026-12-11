@@ -1,0 +1,11 @@
+services:
+  youtube-transcript-api:
+    build: .
+    restart: unless-stopped
+    networks:
+      - windmill
+
+networks:
+  windmill:
+    external: true
+    name: ${WINDMILL_NETWORK:?Set WINDMILL_NETWORK to the Docker network used by your Windmill workers}

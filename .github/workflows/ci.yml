@@ -8,6 +8,26 @@ on:
   pull_request:
 
 jobs:
+  docker:
+    runs-on: ubuntu-24.04
+    env:
+      WINDMILL_NETWORK: worker-test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start the API on a worker network
+        run: |
+          docker network create "$WINDMILL_NETWORK"
+          docker compose up -d --build --wait --wait-timeout 60
+      - name: Call the API from a peer container
+        run: |
+          docker compose run --rm --no-deps youtube-transcript-api python -c \
+            "import json, urllib.request as u; assert json.load(u.urlopen('http://youtube-transcript-api:8080/health', timeout=5)) == {'status': 'ok'}"
+      - name: Test the HTTP contract in the image
+        run: |
+          docker compose run --rm --no-deps -v "$PWD/service/test_app.py:/app/test_app.py:ro" youtube-transcript-api python -m unittest test_app
+      - name: Show logs on failure
+        if: failure()
+        run: docker compose logs
   static-checks:
     runs-on: ubuntu-24.04
 
