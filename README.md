@@ -110,6 +110,10 @@
   Maintenance of this project is made possible by all the <a href="https://github.com/jdepoix/youtube-transcript-api/graphs/contributors">contributors</a> and <a href="https://github.com/sponsors/jdepoix">sponsors</a>. If you'd like to sponsor this project <a href="https://github.com/sponsors/jdepoix">click here</a>. 💖
 </p>
 
+## Docker
+
+Run the HTTP API on a NUC and call it from Windmill workers. [Docker deployment and Windmill example](service/README.md)
+
 ## Install
 
 It is recommended to [install this module by using pip](https://pypi.org/project/youtube-transcript-api/):

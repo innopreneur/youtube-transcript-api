@@ -1,0 +1,9 @@
+*
+!pyproject.toml
+!README.md
+!LICENSE
+!youtube_transcript_api/
+youtube_transcript_api/test/
+!service/
+service/test_*.py
+**/__pycache__/
